@@ -4,24 +4,56 @@ using UnityEngine;
 
 public class ex1PlanTriangle : MonoBehaviour
 {
-    Mesh mesh;
+    [SerializeField] private int nbLignes = 2;
+    [SerializeField] private int nbColonnes = 3;
+
+    private Mesh mesh;
 
     void Start()
     {
         mesh = new Mesh();
 
-        Vector3[] vertices = new Vector3[]
-        {
-        new Vector3(0,0,0),
-        new Vector3(0,0,1),
-        new Vector3(1,0,0),
-        new Vector3(1,0,1)
-        };
+        Vector3[] vertices = new Vector3[
+            (nbLignes + 1) * (nbColonnes + 1)
+        ];
 
-        int[] triangles = new int[] {
-            0, 1, 2,
-            2, 1, 3
-        };
+        int index = 0;
+
+        for (int i = 0; i <= nbLignes; i++)
+        {
+            for (int j = 0; j <= nbColonnes; j++)
+            {
+                vertices[index] = new Vector3(j, 0, i);
+                index++;
+            }
+        }
+
+        int[] triangles = new int[
+            nbLignes * nbColonnes * 6
+        ];
+
+        index = 0;
+
+        for (int i = 0; i < nbLignes; i++)
+        {
+            for (int j = 0; j < nbColonnes; j++)
+            {
+                int a = i * (nbColonnes + 1) + j;
+                int b = a + 1;
+                int c = a + nbColonnes + 1; // + nbColonnes = passer a la prochaine ligne
+                int d = c + 1;
+
+                // Premier triangle
+                triangles[index++] = a;
+                triangles[index++] = c;
+                triangles[index++] = b;
+
+                // Deuxième triangle
+                triangles[index++] = b;
+                triangles[index++] = c;
+                triangles[index++] = d;
+            }
+        }
 
         mesh.vertices = vertices;
         mesh.triangles = triangles;
